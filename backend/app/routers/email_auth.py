@@ -1,4 +1,3 @@
-
 import os
 import hmac
 import hashlib
@@ -30,9 +29,12 @@ from app.services.email_service import send_email_otp
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 
-load_dotenv(BASE_DIR / ".env", override=True)
+# Load local environment variables.
+# Render environment variables are also available through os.environ.
+load_dotenv(BASE_DIR / ".env")
 
 OTP_SECRET = os.getenv("OTP_SECRET")
+
 
 router = APIRouter(
     prefix="/auth/email",
@@ -57,7 +59,7 @@ def hash_otp(otp: str) -> str:
     if not OTP_SECRET:
         raise HTTPException(
             status_code=500,
-            detail="OTP_SECRET is missing in backend .env"
+            detail="OTP_SECRET is not configured."
         )
 
     return hmac.new(
@@ -65,6 +67,25 @@ def hash_otp(otp: str) -> str:
         otp.encode("utf-8"),
         hashlib.sha256
     ).hexdigest()
+
+
+# ==========================================
+# BREVO CONFIGURATION CHECK
+# ==========================================
+
+def check_brevo_configuration():
+
+    if not os.getenv("BREVO_API_KEY"):
+        raise HTTPException(
+            status_code=500,
+            detail="Brevo API key is not configured."
+        )
+
+    if not os.getenv("BREVO_FROM_EMAIL"):
+        raise HTTPException(
+            status_code=500,
+            detail="Brevo sender email is not configured."
+        )
 
 
 # ==========================================
@@ -78,15 +99,12 @@ def create_and_send_otp(email: str, db: Session):
     if not OTP_SECRET:
         raise HTTPException(
             status_code=500,
-            detail="OTP_SECRET is missing in backend .env"
+            detail="OTP_SECRET is not configured."
         )
 
-    if not os.getenv("GMAIL_ADDRESS") or not os.getenv("GMAIL_APP_PASSWORD"):
-        raise HTTPException(
-            status_code=500,
-            detail="Gmail configuration is missing in backend .env"
-        )
+    check_brevo_configuration()
 
+    # Find registered user
     user = db.query(User).filter(
         User.email == email
     ).first()
@@ -103,7 +121,7 @@ def create_and_send_otp(email: str, db: Session):
             detail="Email is already verified. Please login."
         )
 
-    # Generate six-digit OTP
+    # Generate a unique six-digit OTP
     otp = str(secrets.randbelow(900000) + 100000)
 
     otp_hash = hash_otp(otp)
@@ -132,14 +150,22 @@ def create_and_send_otp(email: str, db: Session):
             flush=True
         )
 
-        # Send OTP through Gmail
+        # Send OTP through Brevo
         try:
 
             send_email_otp(email, otp)
 
-        except Exception:
+        except Exception as error:
 
-            # Remove this OTP if email delivery fails
+            print(
+                "BREVO OTP DELIVERY ERROR:",
+                str(error),
+                flush=True
+            )
+
+            traceback.print_exc()
+
+            # Remove OTP if email delivery fails
             db.query(EmailOtp).filter(
                 EmailOtp.email == email,
                 EmailOtp.otp_hash == otp_hash
@@ -153,7 +179,7 @@ def create_and_send_otp(email: str, db: Session):
             )
 
         print(
-            "Aditya Resort: Verification email sent successfully.",
+            "Aditya Resort: Verification email sent successfully through Brevo.",
             flush=True
         )
 
@@ -249,7 +275,9 @@ def verify_email_otp(
         }
 
     # Validate OTP format
-    if not str(request.otp).isdigit() or len(str(request.otp)) != 6:
+    otp = str(request.otp)
+
+    if not otp.isdigit() or len(otp) != 6:
         raise HTTPException(
             status_code=400,
             detail="OTP must contain exactly six digits."
@@ -289,7 +317,7 @@ def verify_email_otp(
         )
 
     # Compare OTP hashes
-    submitted_hash = hash_otp(str(request.otp))
+    submitted_hash = hash_otp(otp)
 
     if not hmac.compare_digest(
         stored_otp.otp_hash,
@@ -346,19 +374,26 @@ def test_email_auth():
         "application": "Aditya Resort",
         "module": "Email Authentication",
         "message": "Aditya Resort Email Authentication is working!",
+
         "configuration": {
-            "otp_secret_configured": bool(OTP_SECRET),
-            "gmail_configured": bool(
-                os.getenv("GMAIL_ADDRESS")
-                and os.getenv("GMAIL_APP_PASSWORD")
+            "otp_secret_configured": bool(
+                os.getenv("OTP_SECRET")
+            ),
+            "brevo_api_key_configured": bool(
+                os.getenv("BREVO_API_KEY")
+            ),
+            "brevo_sender_configured": bool(
+                os.getenv("BREVO_FROM_EMAIL")
             )
         },
+
         "features": [
             "Six-digit email OTP",
-            "Secure OTP hashing",
-            "Gmail delivery",
+            "Secure HMAC-SHA256 OTP hashing",
+            "Brevo transactional email delivery",
             "Five-minute OTP expiration",
             "Email verification",
-            "OTP resend"
+            "OTP resend",
+            "Neon PostgreSQL storage"
         ]
     }

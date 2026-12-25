@@ -1,113 +1,72 @@
 
 import os
-import smtplib
-import traceback
-
-from pathlib import Path
-from dotenv import load_dotenv
-from email.message import EmailMessage
-
-
-# Get backend directory
-BASE_DIR = Path(__file__).resolve().parents[2]
-
-# Load environment variables from backend/.env
-load_dotenv(BASE_DIR / ".env", override=True)
+import json
+import urllib.request
+import urllib.error
 
 
 def send_email_otp(to_email: str, otp: str):
+    api_key = os.getenv("BREVO_API_KEY")
+    sender_email = os.getenv("BREVO_FROM_EMAIL")
 
-    # Get Gmail credentials
-    gmail_address = os.getenv("GMAIL_ADDRESS")
+    if not api_key:
+        raise ValueError("BREVO_API_KEY is not configured")
 
-    gmail_password = "".join(
-        os.getenv("GMAIL_APP_PASSWORD", "").split()
-    )
+    if not sender_email:
+        raise ValueError("BREVO_FROM_EMAIL is not configured")
 
-    # Check credentials
-    if not gmail_address:
-        raise ValueError("GMAIL_ADDRESS is missing in .env")
+    payload = {
+        "sender": {
+            "name": "Aditya Resort",
+            "email": sender_email
+        },
+        "to": [
+            {
+                "email": to_email
+            }
+        ],
+        "subject": "Aditya Resort - Email Verification OTP",
+        "htmlContent": f"""
+            <div style="font-family: Arial, sans-serif;">
+                <h2>Welcome to Aditya Resort!</h2>
+                <p>Your email verification OTP is:</p>
+                <h1 style="color: #2563eb; letter-spacing: 5px;">
+                    {otp}
+                </h1>
+                <p>This OTP expires in 5 minutes.</p>
+                <p>Please do not share this code with anyone.</p>
+            </div>
+        """,
+        "textContent": (
+            f"Your Aditya Resort verification OTP is {otp}. "
+            "It expires in 5 minutes. Do not share this code."
+        )
+    }
 
-    if not gmail_password:
-        raise ValueError("GMAIL_APP_PASSWORD is missing in .env")
-
-    if not os.getenv("OTP_SECRET"):
-        raise ValueError("OTP_SECRET is missing in .env")
-
-    # Create email message
-    message = EmailMessage()
-
-    message["Subject"] = "Aditya Resort- Email Verification OTP"
-    message["From"] = gmail_address
-    message["To"] = to_email
-
-    message.set_content(
-        f"""
-Thank You For Chossing Us
-Great Thank You For Using Aditya Resort! and stay Peaceful 😍 :, 
-Your Aditya resort Saty email verification OTP is :
-
-{otp}
-
-This OTP is valid for 5 minutes.
-🙏🙏🙏
-Please do not share this OTP with anyone.
-
-Thank you,
-Aditya resort Team
-"""
+    request = urllib.request.Request(
+        "https://api.brevo.com/v3/smtp/email",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "accept": "application/json",
+            "api-key": api_key,
+            "content-type": "application/json"
+        },
+        method="POST"
     )
 
     try:
-        print("Connecting to Gmail SMTP...")
+        with urllib.request.urlopen(request, timeout=30) as response:
+            result = json.loads(response.read().decode("utf-8"))
+            print("Brevo email sent successfully:", result.get("messageId"))
+            return result
 
-        with smtplib.SMTP(
-            "smtp.gmail.com",
-            587,
-            timeout=30
-        ) as server:
+    except urllib.error.HTTPError as error:
+        error_body = error.read().decode("utf-8", errors="replace")
+        print("Brevo API error:", error.code, error_body)
+        raise RuntimeError(
+            f"Brevo email sending failed with status {error.code}"
+        ) from error
 
-            server.ehlo()
-
-            print("Starting TLS encryption...")
-
-            server.starttls()
-
-            server.ehlo()
-
-            print("Authenticating Gmail account...")
-
-            server.login(
-                gmail_address,
-                gmail_password
-            )
-
-            print("Gmail authentication successful!")
-
-            print("Sending email OTP...")
-
-            server.send_message(message)
-
-            print("Gmail OTP sent successfully!")
-
-            return True
-
-    except smtplib.SMTPAuthenticationError:
-        print("Gmail authentication failed.")
-        raise
-
-    except smtplib.SMTPConnectError:
-        print("Could not connect to Gmail SMTP.")
-        raise
-
-    except smtplib.SMTPServerDisconnected:
-        print("Gmail SMTP server disconnected unexpectedly.")
-        raise
-
-    except TimeoutError:
-        print("Gmail SMTP connection timed out.")
-        raise
-
-    except Exception as error:
-        print("Gmail email sending failed:", type(error).__name__)
-        raise
+    except urllib.error.URLError as error:
+        print("Brevo connection error:", error.reason)
+        raise RuntimeError("Could not connect to Brevo API") from error
