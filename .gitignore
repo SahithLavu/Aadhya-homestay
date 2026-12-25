@@ -1,0 +1,33 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# IDE and operating system
+.DS_Store
+.vscode/
+.idea/
+
+# Firebase credentials
+firebase-service-account.json
+
+# Database backups
+*.sql
+*.dump
+
+# Logs
+*.log

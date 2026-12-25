@@ -1,0 +1,17 @@
+
+# Environment variables (protect database password)
+.env
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.venv/
+
+# IDE settings
+.vscode/
+
+# macOS system files
+.DS_Store

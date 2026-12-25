@@ -1,0 +1,162 @@
+.navbar {
+    width: 100%;
+    background: #ffffff;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-container {
+    max-width: 1250px;
+    min-height: 82px;
+    margin: auto;
+    padding: 0 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #174b38;
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo-icon {
+    font-size: 34px;
+    color: #c49a50;
+}
+
+.navbar-logo small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #a17b39;
+    margin-top: 3px;
+}
+
+.navbar-menu {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.nav-link {
+    color: #333333;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #b58a43;
+}
+
+.nav-link.active {
+    border-bottom: 2px solid #b58a43;
+    padding-bottom: 6px;
+}
+
+.navbar-auth {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.navbar-user {
+    font-size: 13px;
+    color: #174b38;
+    font-weight: 600;
+}
+
+.login-nav-button,
+.signup-nav-button,
+.logout-button {
+    text-decoration: none;
+    padding: 11px 20px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-nav-button {
+    color: #174b38;
+    border: 1px solid #174b38;
+}
+
+.login-nav-button:hover {
+    background: #174b38;
+    color: white;
+}
+
+.signup-nav-button,
+.logout-button {
+    background: #174b38;
+    color: white;
+    border: 1px solid #174b38;
+}
+
+.signup-nav-button:hover,
+.logout-button:hover {
+    background: #c49a50;
+    border-color: #c49a50;
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 27px;
+    background: none;
+    border: none;
+    color: #174b38;
+    cursor: pointer;
+}
+
+@media (max-width: 900px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .navbar-menu {
+        display: none;
+        position: absolute;
+        top: 82px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 25px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-menu.show {
+        display: flex;
+    }
+
+    .navbar-auth {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .navbar-user {
+        text-align: center;
+    }
+
+    .login-nav-button,
+    .signup-nav-button,
+    .logout-button {
+        display: block;
+        text-align: center;
+    }
+}
