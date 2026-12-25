@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-const API = "http://127.0.0.1:8000";
+const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
 // Handle API responses
 async function getResponseData(response) {
@@ -231,8 +231,8 @@ function Signup() {
         return (
             <div
                 className={`auth-message ${messageType === "success"
-                        ? "message-success"
-                        : "message-error"
+                    ? "message-success"
+                    : "message-error"
                     }`}
                 role="status"
                 aria-live="polite"

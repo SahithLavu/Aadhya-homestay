@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-const API = "http://127.0.0.1:8000";
+const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
 function Login() {
     const navigate = useNavigate();
@@ -190,8 +190,8 @@ function Login() {
                 {message && (
                     <div
                         className={`auth-message ${messageType === "success"
-                                ? "message-success"
-                                : "message-error"
+                            ? "message-success"
+                            : "message-error"
                             }`}
                         role="status"
                         aria-live="polite"
