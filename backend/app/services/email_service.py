@@ -28,11 +28,12 @@ def send_email_otp(to_email: str, otp: str):
         "subject": "Aditya Resort - Email Verification OTP",
         "htmlContent": f"""
             <div style="font-family: Arial, sans-serif;">
-                <h2>Welcome to Aditya Resort!</h2>
+                <h2>Welcome to Aditya Resort have a happy stay❤️!</h2>
                 <p>Your email verification OTP is:</p>
                 <h1 style="color: #2563eb; letter-spacing: 5px;">
                     {otp}
                 </h1>
+                <h2>Thank you for choosing Aditya Resort!🙏🙏🙏</h2>
                 <p>This OTP expires in 5 minutes.</p>
                 <p>Please do not share this code with anyone.</p>
             </div>
