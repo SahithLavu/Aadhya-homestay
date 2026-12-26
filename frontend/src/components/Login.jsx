@@ -1,10 +1,20 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
-const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
+const API = import.meta.env.DEV
+    ? "http://localhost:8000"
+    : import.meta.env.VITE_API_URL;
 
 function Login() {
     const navigate = useNavigate();
+    const location = useLocation();
+
+    const from = location.state?.from;
+
+    const redirectTo =
+        from && ["/booking", "/my-bookings"].includes(from.pathname)
+            ? from.pathname + from.search + from.hash
+            : "/";
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -112,7 +122,10 @@ function Login() {
 
             // Navigate to Home after successful login
             setTimeout(() => {
-                navigate("/", { replace: true });
+                navigate(redirectTo, {
+                    replace: true,
+                    state: from?.state
+                });
             }, 700);
 
         } catch (error) {
@@ -218,7 +231,11 @@ function Login() {
                 <button
                     type="button"
                     className="link-button"
-                    onClick={() => navigate("/signup")}
+                    onClick={() =>
+                        navigate("/signup", {
+                            state: location.state
+                        })
+                    }
                     disabled={loading}
                 >
                     Create Account

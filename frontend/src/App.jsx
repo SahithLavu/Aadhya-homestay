@@ -6,7 +6,8 @@ import {
     Routes,
     Route,
     Navigate,
-    Outlet
+    Outlet,
+    useLocation
 } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
@@ -19,34 +20,62 @@ import Booking from "./pages/Booking";
 import MyBookings from "./pages/MyBookings";
 
 import Login from "./components/Login";
-import Signup from "./components/Signup";
+import Signup from "./components/signup";
 
 import "./App.css";
 
-// Check authentication
+// ==========================================
+// CHECK AUTHENTICATION
+// ==========================================
+
 function isAuthenticated() {
     return Boolean(localStorage.getItem("access_token"));
 }
 
-// Protect every resort page
+// ==========================================
+// PROTECTED ROUTES
+// ==========================================
+
 function ProtectedRoute() {
+    const location = useLocation();
+
     if (!isAuthenticated()) {
-        return <Navigate to="/login" replace />;
+        return (
+            <Navigate
+                to="/login"
+                state={{ from: location }}
+                replace
+            />
+        );
     }
 
     return <Outlet />;
 }
 
-// Prevent logged-in users from opening Login and Signup
+// ==========================================
+// GUEST ROUTES
+// ==========================================
+
 function GuestRoute() {
+    const location = useLocation();
+
     if (isAuthenticated()) {
-        return <Navigate to="/" replace />;
+        const from = location.state?.from;
+
+        const redirectTo = from
+            ? from.pathname + from.search + from.hash
+            : "/";
+
+        return <Navigate to={redirectTo} replace />;
     }
 
     return <Outlet />;
 }
 
-// Resort website layout
+// ==========================================
+// PUBLIC RESORT LAYOUT
+// ==========================================
+
 function PublicLayout() {
     return (
         <>
@@ -61,20 +90,26 @@ function PublicLayout() {
     );
 }
 
-// Authentication layout
+// ==========================================
+// AUTHENTICATION LAYOUT
+// ==========================================
+
 function AuthLayout() {
     return (
         <div className="auth-container">
 
             <div className="auth-left">
+
                 <h1>Aditya Resort</h1>
 
                 <h2>Experience Luxury & Comfort</h2>
 
                 <p>
-                    Discover beautiful destinations, relaxing stays,
-                    and unforgettable experiences.
+                    Discover beautiful destinations,
+                    relaxing stays, and unforgettable
+                    experiences.
                 </p>
+
             </div>
 
             <div className="auth-right">
@@ -85,48 +120,38 @@ function AuthLayout() {
     );
 }
 
+// ==========================================
+// MAIN APPLICATION
+// ==========================================
+
 function App() {
     return (
         <BrowserRouter>
 
             <Routes>
 
-                {/* Login and Signup */}
-                <Route element={<GuestRoute />}>
-                    <Route element={<AuthLayout />}>
+                {/* PUBLIC RESORT PAGES */}
 
-                        <Route
-                            path="/login"
-                            element={<Login />}
-                        />
+                <Route element={<PublicLayout />}>
 
-                        <Route
-                            path="/signup"
-                            element={<Signup />}
-                        />
+                    <Route
+                        path="/"
+                        element={<Home />}
+                    />
 
-                    </Route>
-                </Route>
+                    <Route
+                        path="/about"
+                        element={<About />}
+                    />
 
-                {/* Protect ALL Resort Pages */}
-                <Route element={<ProtectedRoute />}>
+                    <Route
+                        path="/rooms"
+                        element={<Rooms />}
+                    />
 
-                    <Route element={<PublicLayout />}>
+                    {/* LOGIN REQUIRED */}
 
-                        <Route
-                            path="/"
-                            element={<Home />}
-                        />
-
-                        <Route
-                            path="/about"
-                            element={<About />}
-                        />
-
-                        <Route
-                            path="/rooms"
-                            element={<Rooms />}
-                        />
+                    <Route element={<ProtectedRoute />}>
 
                         <Route
                             path="/booking"
@@ -142,7 +167,28 @@ function App() {
 
                 </Route>
 
-                {/* Invalid URL */}
+                {/* LOGIN AND SIGNUP */}
+
+                <Route element={<GuestRoute />}>
+
+                    <Route element={<AuthLayout />}>
+
+                        <Route
+                            path="/login"
+                            element={<Login />}
+                        />
+
+                        <Route
+                            path="/signup"
+                            element={<Signup />}
+                        />
+
+                    </Route>
+
+                </Route>
+
+                {/* INVALID URL */}
+
                 <Route
                     path="*"
                     element={<Navigate to="/" replace />}
