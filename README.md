@@ -1,5 +1,5 @@
-# Aditya-Resort
-# 🏨 Aditya Resort – Resort & Hostel Booking Platform
+# Aditya-Homesaty
+# 🏨 Aditya Homestay – Resort & Hostel Booking Platform
 
 Aditya Resort is a full-stack web application designed to provide a simple and convenient platform for resort and hostel booking. Users can explore the platform, register, verify their email, log in securely, and manage their sessions.
 
