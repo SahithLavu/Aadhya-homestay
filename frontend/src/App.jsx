@@ -11,21 +11,21 @@ import Rooms from "./pages/Rooms";
 import Booking from "./pages/Booking";
 import MyBookings from "./pages/MyBookings";
 import Account from "./components/Account";
-
+import Signup from "./components/Signup";
 import "./components/AadhyaHomestay.css";
 
-import {request} from "./pages/stay";
+import { request } from "./pages/stay";
 
 function ProtectedRoute() {
-    return <SessionGate/>;
+    return <SessionGate />;
 }
 
 function AuthLayout() {
-    return <SessionGate guestOnly/>;
+    return <SessionGate guestOnly />;
 }
 
 // A new navigation must never reuse a previous route's session check.
-function SessionGate({guestOnly = false}) {
+function SessionGate({ guestOnly = false }) {
     const location = useLocation();
     const [attempt, retry] = React.useReducer(n => n + 1, 0);
     const [result, setResult] = React.useState(null);
@@ -55,19 +55,19 @@ function SessionGate({guestOnly = false}) {
             const timeout = setTimeout(() => controller.abort(), 12000);
             try {
                 const session = await request("session/current", {
-                    headers: {Authorization: "Bearer " + token},
+                    headers: { Authorization: "Bearer " + token },
                     signal: controller.signal, cache: "no-store"
                 }, "auth");
                 if (!current()) return;
                 const expiry = Date.parse(session.expires_at);
                 if (!Number.isFinite(expiry) || !session.session_status) throw Error();
                 if (session.session_status !== "active" || expiry <= Date.now()) return signOut();
-                setResult({location, attempt, token, valid: true});
+                setResult({ location, attempt, token, valid: true });
                 timer = setTimeout(retry, Math.min(expiry - Date.now(), 2147483647));
             } catch (error) {
                 if (!current()) return;
-                if ([401,403].includes(error.status)) return signOut();
-                setResult({location, attempt, token, valid: false});
+                if ([401, 403].includes(error.status)) return signOut();
+                setResult({ location, attempt, token, valid: false });
             } finally {
                 clearTimeout(timeout);
             }
@@ -81,8 +81,8 @@ function SessionGate({guestOnly = false}) {
     }, [location, token, attempt]);
 
     if (!token) {
-        return guestOnly ? <Outlet/> :
-            <Navigate to="/login" replace state={{from:location}}/>;
+        return guestOnly ? <Outlet /> :
+            <Navigate to="/login" replace state={{ from: location }} />;
     }
     if (result?.location !== location || result.attempt !== attempt || result.token !== token)
         return <div className="ah"><section className="ahBody" role="status">Checking your session…</section></div>;
@@ -90,11 +90,11 @@ function SessionGate({guestOnly = false}) {
         <p role="alert">We couldn’t check your session. Please try again.</p>
         <button onClick={retry}>Try again</button> <Link to="/">Home</Link>
     </section></div>;
-    if (!guestOnly) return <Outlet/>;
+    if (!guestOnly) return <Outlet />;
     const from = location.state?.from;
     const target = ["/booking", "/my-bookings"].includes(from?.pathname)
         ? from.pathname + (from.search || "") : "/";
-    return <Navigate to={target} replace/>;
+    return <Navigate to={target} replace />;
 }
 
 function Layout() {
