@@ -1,0 +1,33 @@
+.ah.accountPage,.ah.reviewPage{min-height:100dvh;background:radial-gradient(ellipse at top left,#ffe1ae,transparent 60%),linear-gradient(130deg,#fff9f5,#ffd6e0);padding:40px 5%;display:grid;place-items:center}
+.ah .accountBox{display:grid;grid-template-columns:42% 58%;width:min(940px,100%);background:#fffaf6ef;border:1px solid white;border-radius:32px;overflow:hidden;box-shadow:0 22px 64px #8c402121}
+.accountBox aside{display:flex;flex-direction:column;justify-content:end;background-position:center;background-size:cover;padding:32px;color:white;min-height:540px}
+.accountBox aside svg{color:#ffd166}
+.ah .accountBox aside h2{font-size:34px}
+.accountBox section{padding:32px clamp(22px,4vw,58px);min-width:0;align-self:center;overflow-wrap:anywhere}
+.ah .accountBox h1{font-size:clamp(35px,4vw,48px);margin:20px 0}
+.ah .accountBox a,.ah .accountBox button:not(.goAccount){color:#913819;text-decoration:none;font:650 14px system-ui}
+.ah .accountBox button:not(.goAccount){background:none;padding:10px;width:auto}
+.accountBox form{display:grid;gap:14px;margin-top:18px}
+.accountBox label{display:grid;gap:5px;font:600 14px system-ui}
+.accountBox input{font:16px system-ui;min-width:0;width:100%;padding:13px;border-radius:13px;border:1px solid #e6cabc;background:white;color:#37251b}
+.accountBox .passWrap{position:relative}
+.accountBox .passWrap input{padding-right:74px}
+.accountBox .passWrap button{position:absolute;right:6px;top:5px}
+.ah .accountBox .goAccount,.ah.reviewPage button{background:var(--sunset-action);color:#36211a;border-radius:14px}
+.ah .accountBox button.googleDemo{width:100%;display:flex;justify-content:center;align-items:center;gap:10px;border-radius:24px;border:1px solid #ead4c8;background:white;color:#38261a;padding:13px}
+.ah .demoNote{background:#ffeadc;padding:10px 14px;border-radius:12px;font-size:13px}
+.codeRow,.codeRow a{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:8px}
+.ah.reviewPage{display:block;min-height:80vh}
+.ah.reviewPage .ahBody{max-width:900px;padding:18px 0;width:100%}
+.reviewPage .ahCard{border-radius:26px;padding:26px;background:#fffaf6}
+.reviewPage .ahCard img{width:100%;height:175px;object-fit:cover;border-radius:16px;margin-bottom:12px}
+@media(max-width:760px){
+ .ah.accountPage{padding:14px;display:block}
+ .ah .accountBox{display:block;margin:auto;max-width:530px;border-radius:22px}
+ .accountBox aside{min-height:118px;padding:18px 22px;background-position:center 60%}
+ .accountBox aside svg{display:none}
+ .ah .accountBox aside h2{font-size:27px;margin:0}
+ .accountBox section{padding:20px}
+ .ah.reviewPage .ahCard{display:block;padding:18px}
+ .ah.reviewPage .ahCard div:last-child{padding:18px 0 0;border:0;border-top:1px solid #eedacf}
+}

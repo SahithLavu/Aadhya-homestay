@@ -1,0 +1,93 @@
+.ah {background:#FFF9F5;color:#352421;min-height:80vh;font:16px/1.55 system-ui,sans-serif;padding-bottom:50px}
+.ah * {box-sizing:border-box}
+.ah :is(h1,h2,h3) {font:normal clamp(36px,5vw,72px)/1.12 Georgia,serif;letter-spacing:-.035em;margin:12px 0;color:inherit}
+.ah h2 {font-size:42px}
+.ah h3 {font-size:29px}
+.ah small {letter-spacing:.14em;font-weight:650;font-size:11px}
+.ah p {margin:10px 0 18px;max-width:52ch;color:inherit}
+.ahBody {width:min(1160px,90%);margin:auto;padding:60px 0}
+.ah a {color:inherit}
+.ah button,.ah a.ahAction {background:#653923;color:white;border:0;border-radius:8px;padding:14px 19px;display:inline-block;font:600 15px/22px system-ui;text-decoration:none;cursor:pointer;text-align:center}
+.ah button:hover,.ah a.ahAction:hover {background:#80462a}
+.ah button:disabled {opacity:.6;cursor:default}
+.ahCard,.ahRow {background:white;border:1px solid #e3e1d7;border-radius:16px;padding:20px;margin:24px 0}
+.ahCard {display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,32%);align-items:center;gap:26px}
+.ahCard div:last-child {border-left:1px solid #e3e1d7;padding-left:26px}
+.ah strong {font:normal 30px Georgia,serif}
+.ah b {color:#80462a}
+.ah [role=alert] {color:#972e18}
+@media(max-width:900px){.ahSearch {grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.ahCard {grid-template-columns:1fr;gap:14px;padding:16px}.ahCard div:last-child{border:0;border-top:1px solid #edddcf;padding:12px 0 0}.ahBody {padding-top:42px}.ah button,.ah a.ahAction{width:100%}}
+.ah .ahHero{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:radial-gradient(ellipse at 94% 74%,#ffb43980,transparent 52%),linear-gradient(110deg,#fff9f5 4%,#ffe9ce 40%,#FFB89A 72%,#FFA55F);
+ padding:clamp(62px,6vw,108px) 0 120px;
+}
+.ah .sky{position:absolute;bottom:0;right:0;width:min(69%,1000px);z-index:-1;pointer-events:none}
+.heroText{width:min(1160px,90%);margin:auto}
+.ah .heroText h1{font-size:clamp(62px,7vw,110px);letter-spacing:-.055em;line-height:1;margin:24px 0}
+.ah .heroText h1 em{display:block;color:#b44417}
+.ah .heroText p{font-size:clamp(16px,1.3vw,19px);max-width:min(415px,50%);line-height:1.6;color:#5d4338}
+.ah small{text-transform:uppercase;letter-spacing:.2em;color:#954728}
+.ah .heroText small{display:flex;align-items:center;gap:14px}
+.ah .heroText small:before{content:"";width:38px;height:1px;background:#ab5736}
+.ah .compact{padding:46px 0 98px}
+.ah .compact h1{font-size:clamp(44px,5vw,76px)}
+.ah .compact .sky{width:min(50%,650px)}
+.ahSearch{box-sizing:border-box;position:relative;width:min(1160px,90%);margin:-64px auto 0;
+ display:grid;grid-template-columns:1fr 1fr .9fr auto;align-items:center;padding:25px 29px;gap:18px;
+ background:rgba(255,255,255,.77);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+ border:1px solid white;box-shadow:0 16px 40px #91401a14, inset 0 0 12px #fffb;border-radius:28px}
+.ahSearch label{min-width:0;display:block}
+.ahSearch label span,.rateTop>span{display:flex;align-items:center;gap:8px;font:600 14px system-ui;color:#6d5147}
+.ahSearch label svg,.rateTop svg{color:#c65116}
+.ahSearch>label,.ahSearch>.occupancy{padding-left:9px;border-right:1px solid #67310c22}
+.ahSearch input{width:95%;min-width:0;display:block;font:500 17px system-ui;border:0;color:#352421;height:44px;background:transparent;cursor:pointer;padding:0 5px;margin-top:6px}
+.ahSearch input::-webkit-calendar-picker-indicator{opacity:.52;cursor:pointer}
+.ahSearch .counter{display:flex;align-items:center;gap:5px;margin-top:6px}
+.ahSearch .counter input{width:42px;margin:0;text-align:center;appearance:textfield;padding:0}
+.counter input::-webkit-inner-spin-button,.counter input::-webkit-outer-spin-button{-webkit-appearance:none}
+.ah .ahSearch .counter button{background:#fff9f5;color:#492925;border:1px solid #efd6c8;border-radius:50%;height:40px;width:40px;padding:0;font:22px system-ui;box-shadow:none}
+.ah .ahSearch>button{height:62px;padding:0 24px;font-size:16px}
+.ahSearch>button span{font-size:20px;margin-left:10px}
+.ah .rateHeading,.rateTop{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.rateHeading>span{font-size:14px;color:#6d5147}
+#rates{scroll-margin-top:90px}
+.rateGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:18px;margin-top:24px}
+.ah .rateTile{display:flex;flex-direction:column;padding:24px 22px;background:linear-gradient(156deg,#ffebcf,white 60%);border:1px solid #f0dfd3;border-radius:24px;box-shadow:0 7px 16px #79411a08;transition:transform .25s}
+.ah .rateTile:nth-child(even){background:linear-gradient(156deg,#ffe1c5,white 60%)}
+.rateTop b{border-radius:30px;background:#ffffffad;font:600 12px system-ui;padding:7px 10px}
+.ah .rateTile h3{margin:24px 0 4px;font-size:28px}
+.ah .rateTile p{font-size:15px;color:#705449;line-height:1.5}
+.rateTile span{font-size:14px;color:#765646}
+.rateDivider{margin-top:auto;border-top:1px solid #e6d2c5;padding-top:20px}
+.ah .rateTile strong{margin:4px 0 22px}
+.ah .rateTile strong span{font-family:system-ui}
+.ah .rateTile a{text-align:center}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.rateTile:hover{box-shadow:0 8px 22px #79341122}}
+@media(max-width:1000px){
+ .ahSearch{grid-template-columns:1fr 1fr}
+ .ahSearch>label:nth-child(2),.ahSearch>.occupancy{border:0}
+ .rateGrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+ .ah .ahHero,.ah .ahHero.compact{padding:34px 0 145px}
+ .ah .ahHero .sky{width:100%;bottom:-4%;right:-8%}
+ .ah .heroText h1,.ah .compact h1{font-size:clamp(41px,11vw,60px);margin:14px 0 10px}
+ .ah .heroText h1 em{display:inline}
+ .ah .heroText p{max-width:84%;font-size:15px;margin:6px 0}
+ .ahSearch{margin-top:-44px;padding:18px 12px;gap:12px 6px;border-radius:22px;width:94%}
+ .ahSearch label span{font-size:13px;gap:6px}
+ .ahSearch input{font-size:16px;width:100%;padding:0;margin:0}
+ .ahSearch>label,.ahSearch>.occupancy{padding-left:4px}
+ .ah .ahSearch>button{height:auto;padding:14px 8px;font-size:15px;line-height:1.4}
+ .ahSearch>button span{display:none}
+ .ahSearch .counter{gap:1px}
+ .ah .ahSearch .counter button{width:40px;height:40px}
+ .ah .ahBody{padding-top:36px}
+ .ah .rateHeading h2{font-size:34px;margin:4px 0}
+ .rateGrid{grid-template-columns:1fr}
+ .ah .heroText small{font-size:10px}
+ .ah .heroText{width:89%}
+}
+@media(max-width:380px){.ahSearch input[type=date]{font-size:14px}.ahSearch .counter input{width:30px}.ah .ahSearch>button{font-size:14px}}

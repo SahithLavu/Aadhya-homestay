@@ -1,0 +1,90 @@
+.ah .propertyIntro{
+ background:radial-gradient(ellipse at 80% 90%,#ffd1669c,transparent 55%),linear-gradient(117deg,#fff9f5 10%,#ffe9ce 52%,#ffb89a);
+ padding:38px 0 106px;
+}
+.coverGrid{display:grid;width:min(1160px,90%);margin:auto;grid-template-columns:41fr 59fr;gap:4%;align-items:center}
+.ah .coverGrid .heroText{margin:0;width:100%}
+.ah .coverGrid h1{font-size:clamp(54px,6.5vw,88px);line-height:1.02}
+.ah .coverGrid p{max-width:36ch;margin:15px 0}
+.ah .photoCover{position:relative;height:clamp(320px,31vw,436px);border-radius:32px;overflow:hidden;box-shadow:0 15px 36px #57271529;touch-action:pan-y pinch-zoom}
+.ah .photoCover .openCover,.ah .photoGrid button{display:block;position:relative;width:100%;height:100%;padding:0;border-radius:0;background:#f7dec8;box-shadow:none}
+.photoCover img,.photoGrid img,.photoRail img{width:100%;height:100%;object-fit:cover;display:block}
+.photoCover .photoBadge,.photoIndex,.photoArrows button{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.photoCover .photoBadge,.photoIndex{position:absolute;left:20px;bottom:18px;display:flex;align-items:center;gap:8px;padding:11px 15px;border-radius:24px;background:#fff9f5e8;color:#352421;font:600 14px system-ui}
+.photoCover .photoIndex{left:auto;top:16px;bottom:auto;right:20px;padding:7px 13px;font-size:13px;background:#24180fa6;color:white;pointer-events:none}
+.photoArrows{position:absolute;bottom:16px;right:18px;display:flex;gap:8px}
+.ah .photoArrows button,.ah .photoBar button{width:44px;height:44px;display:grid;place-items:center;cursor:pointer;border:1px solid #fff9;padding:0;border-radius:50%;background:#2518108c;color:white;box-shadow:none}
+.ah .photoCover button:focus-visible,.ah .photoViewer button:focus-visible{outline:3px solid #ffd166;outline-offset:-4px}
+.propertyPhotos{scroll-margin-top:100px;width:min(1160px,90%);margin:0 auto;padding:52px 0 20px}
+.ahBody .propertyPhotos{width:100%;padding-top:22px}
+.ah .propertyPhotos h2{font-size:clamp(32px,4vw,44px);margin:8px 0 23px}
+.photoTabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.ah .photoTabs button,.ah .expandPhotos{width:auto;box-shadow:none;font-size:14px;padding:10px 17px;border:1px solid #e8d5c9;background:white;color:#492925;border-radius:30px}
+.ah .photoTabs button[aria-pressed=true]{background:#47271a;border-color:#47271a;color:white}
+.ah .expandPhotos{display:block;margin:24px auto 0;background:linear-gradient(115deg,#FFD166,#FF9145);border:0}
+.photoGrid{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ah .photoGrid button{aspect-ratio:1.39;overflow:hidden;border-radius:18px;height:auto}
+.ah .photoViewer{position:fixed;inset:0;box-sizing:border-box;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#1b1410;color:white;padding: max(10px,env(safe-area-inset-top)) 3% max(14px,env(safe-area-inset-bottom));border:0}
+.photoViewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:12px}
+.photoBar{display:flex;justify-content:space-between;align-items:center}
+.ah .photoBar button{font:30px/1 system-ui}
+.photoStage{min-height:0;position:relative;touch-action:pan-y pinch-zoom}
+.photoStage img{display:block;width:100%;height:100%;object-fit:contain}
+.photoStage .photoArrows{inset:50% 0 auto;transform:translateY(-50%);justify-content:space-between;pointer-events:none}
+.photoStage .photoArrows button{pointer-events:auto}
+.photoCaption{text-align:center;font:15px/1.4 system-ui}
+.photoRail{display:flex;gap:7px;overflow-x:auto;padding:4px;scrollbar-width:thin}
+.ah .photoRail button{width:74px;height:56px;border-radius:10px;background:none;box-shadow:none;padding:0;overflow:hidden;flex:none;opacity:.62}
+.ah .photoRail button[aria-pressed=true]{outline:3px solid #FFD166;opacity:1}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .photoGrid img{transition:transform .35s}
+ .photoGrid button:hover img{transform:scale(1.04)}
+}
+@media(max-width:800px){
+ .ah .propertyIntro{padding:25px 0 70px}
+ .coverGrid{display:block;width:92%}
+ .ah .coverGrid h1{font-size:clamp(39px,10.8vw,56px);margin:10px 0 18px}
+ .ah .coverGrid h1 em{display:inline}
+ .ah .coverGrid p{display:none}
+ .ah .photoCover{height:clamp(210px,59vw,325px);border-radius:21px}
+ .photoCover .photoBadge{bottom:12px;left:12px;padding:11px;font-size:13px}
+ .photoCover .photoArrows{bottom:10px;right:10px;gap:5px}
+ .photoCover .photoIndex{top:10px;right:12px}
+ .propertyPhotos{padding-top:34px}
+ .photoGrid{gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ah .photoGrid button{border-radius:12px;aspect-ratio:1.05}
+ .ah .photoTabs button{padding:10px 13px;font-size:13px}
+ .photoViewer[open]{gap:8px}
+}
+@media(max-height:480px){.photoRail{display:none}.photoViewer[open]{grid-template-rows:auto minmax(0,1fr) auto}}
+.ah .propertyIntro .coverGrid p{max-width:365px}
+.ah .photoCover .photoArrows button{color:#321e19;border-color:#ffdfad;background:linear-gradient(135deg,#ffd166,#ff9145)}
+.ah .photoGrid button:focus-visible{outline-offset:-4px}
+.ah .propertyPhotos .photoTabs button[aria-pressed=true]{color:#321e19;background:linear-gradient(135deg,#ffd166,#ff9145);border-color:transparent}
+.photoRail{min-width:0}
+.ah .photoViewer[open]{grid-template-columns:minmax(0,1fr)}
+@media(max-width:380px){.photoCover .photoBadge{font-size:12px;padding:10px;gap:4px}.photoCover .photoArrows{gap:4px}}
+.ah.visitHome .propertyIntro{padding-bottom:48px}
+.ah.visitHome .coverGrid .heroText p{display:block;max-width:390px;margin-bottom:22px}
+.stayStory{width:min(1160px,90%);margin:auto;padding:36px 0}
+.ah .stayStory p{max-width:70ch}
+.ah .stayRatesTitle{padding:44px max(5%,calc((100% - 1160px)/2)) 84px;background:linear-gradient(110deg,#fff4e4,#ffbe8b)}
+.ah .stayRatesTitle p{max-width:65ch}
+.ah .rateTile .roomPhoto{width:calc(100% + 44px);margin:-24px -22px 18px;position:relative;border-radius:23px 23px 0 0;overflow:hidden;aspect-ratio:1.44;background:#ffe6d5;display:block;padding:0}
+.roomPhoto img{display:block;width:100%;height:100%;object-fit:cover}
+.ah .roomPhoto span{position:absolute;left:10px;bottom:10px;background:#261c16c9;color:white;border-radius:24px;font:500 12px system-ui;padding:6px 10px}
+.ah .rateTop span{font-size:13px;gap:4px}
+.ah .rateTop b{padding:6px 8px}
+.ah .rateGrid{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
+.ah .rateTile{min-width:0}
+.ah .rateTile .photoBar span{color:white}
+@media(max-width:800px){
+ .ah.visitHome .coverGrid{display:flex;flex-direction:column;gap:21px}
+ .ah.visitHome .photoCover{width:100%;order:-1}
+ .ah.visitHome .coverGrid .heroText p{max-width:100%;margin:8px 0 16px}
+ .ah.visitHome .coverGrid .heroText h1{margin:8px 0}
+ .ah.visitHome .propertyIntro{padding:16px 0 26px}
+ .ah .stayRatesTitle{padding-top:22px;padding-bottom:64px}
+ .ah .stayRatesTitle p{margin:6px 0;font-size:15px}
+ .ah .stayStory h2{font-size:34px}
+}

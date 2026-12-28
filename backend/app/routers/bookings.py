@@ -1,216 +1,128 @@
-
-from datetime import date
-from decimal import Decimal
-
-from fastapi import (
-    APIRouter,
-    Depends,
-    HTTPException,
-    status
-)
-
-from fastapi.security import (
-    HTTPBearer,
-    HTTPAuthorizationCredentials
-)
-
-from pydantic import BaseModel, Field
-
+from fastapi import BackgroundTasks
+from app.services.booking_email import send_confirmation
+import os
+import requests
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-
 from app.db.database import get_db
 from app.models.booking import Booking
-from app.models.room import Room
-from app.routers.auth import get_active_login_session
+from app.routers.auth import security, get_active_login_session
+from app.routers.aadhya import Reservation, reserve, mine, expired, now, property_id
 
+router = APIRouter(prefix="/bookings",tags=["Bookings"])
 
-router = APIRouter(
-    prefix="/bookings",
-    tags=["Bookings"]
-)
-
-security = HTTPBearer()
-
-
-# ==========================================
-# BOOKING REQUEST SCHEMA
-# ==========================================
-
-class BookingCreate(BaseModel):
-    room_id: int = Field(gt=0)
-    check_in: date
-    check_out: date
-    guests: int = Field(gt=0)
-
-
-# ==========================================
-# CREATE BOOKING
-# ==========================================
-
-@router.post(
-    "/",
-    status_code=status.HTTP_201_CREATED
-)
-def create_booking(
-    request: BookingCreate,
-    credentials: HTTPAuthorizationCredentials = Depends(security),
-    db: Session = Depends(get_db)
-):
-
-    # Verify logged-in user and active session
-    user, login_session = get_active_login_session(
-        credentials.credentials,
-        db
-    )
-
-    # Validate dates
-    if request.check_in < date.today():
-        raise HTTPException(
-            status_code=400,
-            detail="Check-in date cannot be in the past"
-        )
-
-    if request.check_out <= request.check_in:
-        raise HTTPException(
-            status_code=400,
-            detail="Check-out must be after check-in"
-        )
-
-    # Find room
-    room = db.query(Room).filter(
-        Room.id == request.room_id
-    ).first()
-
-    if not room:
-        raise HTTPException(
-            status_code=404,
-            detail="Room not found"
-        )
-
-    if not room.is_available:
-        raise HTTPException(
-            status_code=400,
-            detail="This room is currently unavailable"
-        )
-
-    if request.guests > room.capacity:
-        raise HTTPException(
-            status_code=400,
-            detail=f"This room allows a maximum of {room.capacity} guests"
-        )
-
-    # Check how many bookings overlap these dates
-    overlapping_bookings = db.query(Booking).filter(
-        Booking.room_id == room.id,
-        Booking.check_in < request.check_out,
-        Booking.check_out > request.check_in,
-        Booking.status != "cancelled"
-    ).count()
-
-    if overlapping_bookings >= room.total_rooms:
-        raise HTTPException(
-            status_code=409,
-            detail="No rooms available for these dates"
-        )
-
-    # Calculate total price
-    number_of_nights = (
-        request.check_out - request.check_in
-    ).days
-
-    total_amount = (
-        Decimal(str(room.price_per_night))
-        * number_of_nights
-    )
-
-    # Create booking
-    new_booking = Booking(
-        user_id=user.id,
-        room_id=room.id,
-        check_in=request.check_in,
-        check_out=request.check_out,
-        guests=request.guests,
-        total_amount=total_amount,
-        status="pending"
-    )
-
-    try:
-        db.add(new_booking)
-        db.commit()
-        db.refresh(new_booking)
-
-    except Exception as error:
-        db.rollback()
-        print("BOOKING DATABASE ERROR:", repr(error))
-
-        raise HTTPException(
-            status_code=500,
-            detail="Could not save booking"
-        )
-
-    return {
-        "status": "success",
-        "message": "Booking created successfully",
-        "booking": {
-            "id": new_booking.id,
-            "user_id": new_booking.user_id,
-            "room_id": new_booking.room_id,
-            "room_type": room.room_type,
-            "check_in": new_booking.check_in,
-            "check_out": new_booking.check_out,
-            "guests": new_booking.guests,
-            "number_of_nights": number_of_nights,
-            "total_amount": float(new_booking.total_amount),
-            "status": new_booking.status,
-            "created_at": new_booking.created_at
-        }
-    }
-
-
-# ==========================================
-# GET LOGGED-IN USER BOOKINGS
-# ==========================================
+@router.post("/",status_code=201)
+@router.post("",status_code=201,include_in_schema=False)
+def create_booking(request:Reservation, credentials=Depends(security), db:Session=Depends(get_db)):
+    return {"status":"success","message":"Awaiting payment","booking":reserve(request,credentials,db)}
 
 @router.get("/my-bookings")
-def get_my_bookings(
-    credentials: HTTPAuthorizationCredentials = Depends(security),
-    db: Session = Depends(get_db)
-):
+def get_my_bookings(credentials=Depends(security), db:Session=Depends(get_db)):
+    rows=mine(credentials,db)
+    return {"status":"success","total":len(rows),"bookings":rows}
 
-    user, login_session = get_active_login_session(
-        credentials.credentials,
-        db
-    )
+def owned(bid,credentials,db):
+    user,_=get_active_login_session(credentials.credentials,db)
+    b=db.query(Booking).filter_by(id=bid,user_id=user.id).with_for_update().first()
+    if not b or b.room.resort_id!=property_id():
+        raise HTTPException(404,"Booking not found")
+    return b
 
-    bookings = db.query(Booking).filter(
-        Booking.user_id == user.id
-    ).order_by(
-        Booking.created_at.desc()
-    ).all()
+def keys():
+    key=os.getenv("RAZORPAY_KEY_ID","")
+    secret=os.getenv("RAZORPAY_KEY_SECRET","")
+    if not key.startswith("rzp_test_") or not secret:
+        raise HTTPException(503,"Configure Razorpay test credentials first.")
+    return key,secret
 
-    result = []
+def gateway(path,payload=None):
+    try:
+        response=requests.request("GET" if payload is None else "POST",
+            "https://api.razorpay.com/v1/"+path,auth=keys(),json=payload,timeout=10,allow_redirects=False)
+        response.raise_for_status()
+        return response.json()
+    except (requests.RequestException, ValueError):
+        raise HTTPException(502,"Payment service unavailable. Check status before retrying.")
 
-    for booking in bookings:
+@router.post("/{bid}/order")
+def order(bid:int,credentials=Depends(security),db:Session=Depends(get_db)):
+    b=owned(bid,credentials,db)
+    if b.status!="pending" or expired(b) or b.payment_status!="pending" or not b.expires_at:
+        raise HTTPException(409,"This booking cannot accept payment.")
+    amount=int(b.total_amount*100)
+    if not b.order_id:
+        data=gateway("orders",dict(amount=amount,currency="INR",receipt=f"stay-{b.id}"))
+        if not data.get("id") or data.get("amount")!=amount or data.get("currency")!="INR":
+            raise HTTPException(502,"Invalid order response")
+        b.order_id=data["id"]
+    result=dict(key=keys()[0],order_id=b.order_id,amount=amount,currency="INR")
+    db.commit()
+    return result
 
-        room = db.query(Room).filter(
-            Room.id == booking.room_id
-        ).first()
+def capture(b,p):
+    if (not b.order_id or p.get("order_id")!=b.order_id or not p.get("id")
+        or p.get("status")!="captured" or p.get("currency")!="INR"
+        or p.get("amount")!=int(b.total_amount*100) or p.get("amount_refunded",0)):
+        raise HTTPException(409,"No matching captured payment.")
+    if b.payment_id:
+        if b.payment_id!=p["id"]:
+            raise HTTPException(409,"Payment conflict. Contact staff.")
+        return
+    b.payment_id=p["id"]
+    b.payment_method=p.get("method")
+    b.paid_at=now()
+    if b.status!="pending" or expired(b) or not b.expires_at:
+        b.payment_status="review"
+        if expired(b): b.status="expired"
+        return
+    b.payment_status="paid"
+    b.status="confirmed"
+    b.confirmed_at=b.paid_at
 
-        result.append({
-            "id": booking.id,
-            "user_id": booking.user_id,
-            "room_id": booking.room_id,
-            "room_type": room.room_type if room else "Unknown room",
-            "check_in": booking.check_in,
-            "check_out": booking.check_out,
-            "guests": booking.guests,
-            "total_amount": float(booking.total_amount),
-            "status": booking.status,
-            "created_at": booking.created_at
-        })
+@router.post("/{bid}/sync")
+def sync(tasks: BackgroundTasks, bid:int,credentials=Depends(security),db:Session=Depends(get_db)):
+    b=owned(bid,credentials,db)
+    if not b.order_id:
+        raise HTTPException(409,"No payment order.")
+    was_unpaid = not b.payment_id
+    if not b.payment_id:
+        items=gateway("orders/"+b.order_id+"/payments").get("items",[])
+        for p in items:
+            if p.get("status")=="captured":
+                capture(b,p)
+                break
+    result={"payment_status":b.payment_status,"status":"expired" if expired(b) else b.status}
+    notify_id = b.id if was_unpaid and b.payment_id and b.status == "confirmed" and b.payment_status == "paid" else None
+    db.commit()
+    if notify_id is not None:
+        tasks.add_task(send_confirmation, notify_id)
+    return result
 
-    return {
-        "status": "success",
-        "total": len(result),
-        "bookings": result
-    }
+import json,hmac
+from fastapi import Request
+from starlette.concurrency import run_in_threadpool
+
+def apply_event(tasks, payment,db):
+    if not payment.get("order_id"):
+        return
+    b=db.query(Booking).filter_by(order_id=payment["order_id"]).with_for_update().first()
+    if b:
+        was_unpaid = not b.payment_id
+        capture(b,payment)
+        notify_id = b.id if was_unpaid and b.payment_id and b.status == "confirmed" and b.payment_status == "paid" else None
+        db.commit()
+        if notify_id is not None:
+            tasks.add_task(send_confirmation, notify_id)
+
+@router.post("/webhook")
+async def webhook(tasks: BackgroundTasks, request:Request,db:Session=Depends(get_db)):
+    keys()
+    secret=os.getenv("RAZORPAY_WEBHOOK_SECRET","")
+    raw=await request.body()
+    signature=request.headers.get("X-Razorpay-Signature","")
+    if not secret or not hmac.compare_digest(hmac.digest(secret.encode(),raw,"sha256").hex(),signature):
+        raise HTTPException(401,"Invalid webhook signature")
+    event=json.loads(raw)
+    if event.get("event")=="payment.captured":
+        await run_in_threadpool(apply_event, tasks,event["payload"]["payment"]["entity"],db)
+    return {"ok":True}

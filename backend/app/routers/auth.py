@@ -503,6 +503,10 @@ def login_user(
             detail="Your account is inactive"
         )
 
+    return issue_login_session(user, http_request, db)
+
+
+def issue_login_session(user, http_request, db):
     # Create independent session
     session_id = str(uuid.uuid4())
 
@@ -667,3 +671,74 @@ def test_auth():
     return {
         "message": "Aditya Resort Authentication API is working!"
     }
+
+
+import secrets
+from google.auth.transport.requests import Request as GoogleRequest
+from google.auth.exceptions import GoogleAuthError, TransportError
+from google.oauth2 import id_token
+from pydantic import BaseModel, Field
+from sqlalchemy import Column, ForeignKey, Integer, String
+from app.db.database import Base
+
+
+class GoogleIdentity(Base):
+    __tablename__ = "google_identities"
+    subject = Column(String(255), primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"),
+                     unique=True, nullable=False)
+
+
+class GoogleLogin(BaseModel):
+    credential: str = Field(min_length=1, max_length=16384)
+
+
+@router.post("/google")
+def google_login(request: GoogleLogin, http_request: Request, db: Session = Depends(get_db)):
+    client = os.getenv("GOOGLE_CLIENT_ID", "").strip()
+    if not client:
+        raise HTTPException(503, "Google sign-in is not configured.")
+    try:
+        claims = id_token.verify_oauth2_token(
+            request.credential, GoogleRequest(), audience=client
+        )
+    except TransportError:
+        raise HTTPException(503, "Google verification unavailable. Please retry.") from None
+    except (ValueError, GoogleAuthError, TypeError, KeyError):
+        raise HTTPException(401, "Invalid or expired Google sign-in.") from None
+
+    subject = claims.get("sub")
+    email = str(claims.get("email") or "").strip().lower()
+    if (not isinstance(subject, str) or not 0 < len(subject) <= 255
+            or claims.get("email_verified") is not True or len(email) > 150
+            or not (email.endswith("@gmail.com") or claims.get("hd"))):
+        raise HTTPException(403, "Use a verified Gmail or Workspace account, or sign in with email.")
+
+    # Match returning guests by Google's stable account ID.
+    link = db.get(GoogleIdentity, subject)
+    if link:
+        user = db.get(User, link.user_id)
+        if not user or user.email != email:
+            raise HTTPException(403, "Email changed. Please use password sign-in.")
+    else:
+        user = db.query(User).filter_by(email=email).first()
+        if user and (not email.endswith("@gmail.com") or not user.email_verified
+                     or not user.is_active or db.query(GoogleIdentity).filter_by(user_id=user.id).first()):
+            raise HTTPException(403, "Please use your existing email sign-in.")
+        try:
+            if not user:
+                name = str(claims.get("name") or "").strip() or email.split("@")[0]
+                user = User(full_name=name[:100], email=email, email_verified=True,
+                            is_active=True, hashed_password=password_hash.hash(secrets.token_urlsafe(32)))
+                db.add(user)
+                db.flush()
+            db.add(GoogleIdentity(subject=subject, user_id=user.id))
+            db.flush()
+        except IntegrityError:
+            db.rollback()
+            raise HTTPException(409, "Account changed. Please sign in again.") from None
+
+    if not user.is_active or not user.email_verified:
+        raise HTTPException(403, "Account unavailable.")
+    return issue_login_session(user, http_request, db)
+
