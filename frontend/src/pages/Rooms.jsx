@@ -1,214 +1,103 @@
+import React, {useEffect,useState} from "react";
+import {Link,useSearchParams} from "react-router-dom";
+import {day,today,money,useList} from "./stay";
+import {RoomPhotos} from "../components/Gallery";
+import "./Stay.css";
 
-import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import "./Pages.css";
-
-const API = import.meta.env.DEV
-    ? "http://localhost:8000"
-    : import.meta.env.VITE_API_URL;
-
-// Different premium room images
-const roomImages = {
-    "Deluxe Room":
-        "https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=1000&auto=format&fit=crop&q=85",
-
-    "Luxury Suite":
-        "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1000&auto=format&fit=crop&q=85",
-
-    "Family Room":
-        "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1000&auto=format&fit=crop&q=85",
-
-    "Executive Room":
-        "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=1000&auto=format&fit=crop&q=85",
-};
-
-const fallbackImages = [
-    "https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=1000&auto=format&fit=crop&q=85",
-    "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=1000&auto=format&fit=crop&q=85",
-    "https://images.unsplash.com/photo-1615874959474-d609969a20ed?w=1000&auto=format&fit=crop&q=85",
-    "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1000&auto=format&fit=crop&q=85",
-];
-
-function Rooms() {
-    const [rooms, setRooms] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
-
-    useEffect(() => {
-        const fetchRooms = async () => {
-            try {
-                const response = await fetch(`${API}/rooms/`);
-
-                if (!response.ok) {
-                    throw new Error("Unable to load rooms.");
-                }
-
-                const data = await response.json();
-
-                const roomList = Array.isArray(data)
-                    ? data
-                    : data.rooms || [];
-
-                setRooms(roomList);
-            } catch (err) {
-                console.error("Rooms API error:", err);
-                setError(
-                    "Unable to load rooms. Please check your server connection."
-                );
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchRooms();
-    }, []);
-
-    const getRoomImage = (room, index) => {
-        return (
-            roomImages[room.room_type || room.name] ||
-            room.image ||
-            fallbackImages[index % fallbackImages.length]
-        );
-    };
-
-    return (
-        <div className="resort-page">
-
-            {/* HERO SECTION */}
-            <section className="inner-hero rooms-hero">
-                <div>
-                    <span>EXPERIENCE LUXURY & COMFORT</span>
-                    <h1>Our Rooms & Suites</h1>
-                    <p>
-                        Beautiful spaces, exceptional comfort and
-                        unforgettable resort experiences.
-                    </p>
-                </div>
-            </section>
-
-            {/* ROOMS SECTION */}
-            <section className="page-section">
-
-                <div className="section-heading">
-                    <span>OUR ACCOMMODATION</span>
-                    <h2>Find Your Perfect Stay</h2>
-                    <p>
-                        Discover thoughtfully designed rooms
-                        for every kind of traveller.
-                    </p>
-                </div>
-
-                {loading && (
-                    <p className="info-message">
-                        Loading our beautiful rooms...
-                    </p>
-                )}
-
-                {error && (
-                    <p className="info-message">
-                        {error}
-                    </p>
-                )}
-
-                {!loading && !error && rooms.length === 0 && (
-                    <p className="info-message">
-                        No rooms are currently available.
-                    </p>
-                )}
-
-                <div className="room-grid">
-
-                    {rooms.map((room, index) => {
-                        const roomName =
-                            room.room_type || room.name || "Resort Room";
-
-                        const roomPrice =
-                            room.price_per_night ?? room.price ?? 0;
-
-                        const roomCapacity =
-                            room.capacity || room.max_guests || 2;
-
-                        return (
-                            <article
-                                className="room-card"
-                                key={room.id}
-                            >
-                                <div className="room-image-wrapper">
-                                    <img
-                                        src={getRoomImage(room, index)}
-                                        alt={`${roomName} at Aditya Resort`}
-                                        loading="lazy"
-                                    />
-
-                                    <span className="room-image-label">
-                                        ADITYA RESORT
-                                    </span>
-                                </div>
-
-                                <div className="room-card-content">
-
-                                    <h3>{roomName}</h3>
-
-                                    <p>
-                                        {room.description ||
-                                            "Enjoy a relaxing stay with modern amenities and exceptional comfort."}
-                                    </p>
-
-                                    <div className="room-details">
-                                        <span>
-                                            👥 {roomCapacity} Guests
-                                        </span>
-
-                                        <span>
-                                            ✨ Premium Comfort
-                                        </span>
-                                    </div>
-
-                                    <div className="room-card-bottom">
-
-                                        <strong>
-                                            ₹{Number(roomPrice).toLocaleString("en-IN")}
-                                            <small> / night</small>
-                                        </strong>
-
-                                        <Link
-                                            to="/booking"
-                                            state={{
-                                                roomId: room.id,
-                                                roomName: roomName,
-                                            }}
-                                        >
-                                            Book Now →
-                                        </Link>
-
-                                    </div>
-                                </div>
-                            </article>
-                        );
-                    })}
-
-                </div>
-            </section>
-
-            {/* CALL TO ACTION */}
-            <section className="home-cta">
-                <h2>Your Perfect Stay Awaits</h2>
-
-                <p>
-                    Experience comfort, luxury and memorable
-                    moments at Aditya Resort.
-                </p>
-
-                <Link
-                    to="/booking"
-                    className="primary-btn"
-                >
-                    Book Your Stay
-                </Link>
-            </section>
-
-        </div>
-    );
+function Icon({people=false}){
+    return <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor"
+        fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6">
+        {people ? <><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-8 14-8 14 0m-1-15a3 3 0 0 1 0 6m2 3q5 1 5 6"/></> :
+        <><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h2"/></>}
+    </svg>;
+}
+function validDate(s){
+    return /^\d{4}-\d{2}-\d{2}$/.test(s) && Number.isFinite(Date.parse(s)) && day(s,0)===s;
+}
+export default function Rooms({plan=false,home=false}){
+    const [params,setParams]=useSearchParams();
+    return <Search key={plan?params.toString():"prices"} {...{home,plan,params,setParams}}/>;
 }
 
-export default Rooms;
+function Search({home,plan,params,setParams}){
+    const now=today();
+    const initial=params.get("check_in");
+    const first=validDate(initial) && initial>=now ? initial : now;
+    const last=params.get("check_out");
+    const [start,setStart]=useState(first);
+    const [end,setEnd]=useState(validDate(last)&&last>first ? last : day(first,1));
+    const [guests,setGuests]=useState(/^[1-9]\d?$/.test(params.get("guests")) ? params.get("guests") : "2");
+    const [round,refresh]=useState(0);
+    const [edited,edit]=useState(false);
+    const query=new URLSearchParams({check_in:start,check_out:end,guests}).toString();
+    const invalid=!validDate(start)||start<now ? "Choose a check-in date from today onwards."
+        : !validDate(end)||end<=start ? "Check-out must be after check-in."
+        : !/^[1-9]\d?$/.test(guests) ? "Enter a guest count from 1 to 99." : "";
+    // Keep inputs mounted while replacing the URL so a guest can continue typing.
+    useEffect(()=>{
+        if(plan || !edited || invalid) return;
+        const timer=setTimeout(()=>{
+            if(params.toString()!==query) setParams(query,{replace:true});
+            edit(false);
+        },300);
+        return ()=>clearTimeout(timer);
+    },[plan,edited,invalid,params,query,setParams]);
+    const {loading,error,rows}=useList(!edited && !invalid ? "availability?"+query+"&refresh="+round : "");
+    const dateLabel=s=>new Date(s+"T00:00:00Z").toLocaleDateString("en-IN",{day:"numeric",month:"short",timeZone:"UTC"});
+    function submit(e){
+        e.preventDefault();
+        if(!plan) return;
+        if(params.toString()!==query) setParams(query);
+        else {edit(false);refresh(n=>n+1);}
+        requestAnimationFrame(()=>document.getElementById("rates")?.scrollIntoView({block:"start"}));
+    }
+    return <div className="ah">
+        <header className="stayRatesTitle">
+            <small>Aadhya Homestay · Hampi</small>
+            <h1>{plan?"Plan your stay":"Room & prices"}</h1>
+            <p>{plan?"Choose your dates and the number of guests sharing one room.":"Prices update automatically when you change the dates or guest count."}</p>
+        </header>
+        <form id="availability" className={plan?"ahSearch":"ahSearch autoPrices"} onSubmit={submit} onChange={()=>edit(true)}>
+            <label><span><Icon/>Check-in</span><input type="date" required min={now} value={start} onChange={e=>{
+                const value=e.target.value;setStart(value);
+                if(value && end<=value)setEnd(day(value,1));
+            }}/></label>
+            <label><span><Icon/>Check-out</span><input type="date" required min={day(start||now,1)} value={end}
+                onChange={e=>setEnd(e.target.value)}/></label>
+            <div className="occupancy">
+                <label htmlFor="guests"><span><Icon people/>Guests · 1 room</span></label>
+                <div className="counter">
+                    <button type="button" aria-label="Remove guest" disabled={Number(guests)<=1} onClick={()=>{edit(true);setGuests(String(Number(guests)-1));}}>−</button>
+                    <input id="guests" type="number" min="1" max="99" required value={guests} onChange={e=>setGuests(e.target.value)}/>
+                    <button type="button" aria-label="Add guest" disabled={Number(guests)>=99} onClick={()=>{edit(true);setGuests(String(Number(guests)+1));}}>+</button>
+                </div>
+            </div>
+            {plan && <button disabled={!!loading}>{loading?"Checking…":"Check availability"} <span aria-hidden="true"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" style={{verticalAlign:"middle"}} stroke="currentColor" strokeWidth="1.8" fill="none"><path d="M4 16 16 4M4 4h12v12"/></svg></span></button>}
+        </form>
+
+        <section id="rates" className="ahBody" aria-live="polite">
+            <small>Room &amp; prices</small>
+            <div className="rateHeading"><h2>{home?"Choose your room":"Available stays"}</h2>
+                {!edited && !invalid && <span>{dateLabel(start)} – {dateLabel(end)} · {guests} {guests==="1"?"guest":"guests"}</span>}
+            </div>
+            {invalid && <p role="alert">{invalid}</p>}
+            {edited && !invalid && <p>{plan?"Submit your changes to see updated prices.":"Updating prices…"}</p>}
+            {loading && <p>Checking available rooms…</p>}
+            {error && <div role="alert"><p>{error.message}</p><button type="button" onClick={()=>refresh(n=>n+1)}>Try again</button></div>}
+            {rows?.length===0 && <p>No rooms match this search. Try different dates or fewer guests.</p>}
+            <div className="rateGrid">
+            {rows?.map((r,i)=><article className="rateTile" key={r.id}>
+                <RoomPhotos position={Number(r.id)-1}/>
+                <div className="rateTop"><span><Icon people/> Up to {r.capacity} {r.capacity===1?"guest":"guests"}</span><b>{r.remaining} available</b></div>
+                <h3>{r.room_type}</h3>
+                <p>{r.description}</p>
+                <div className="rateDivider"/>
+                <span>{money(r.price_per_night)} / night × {r.nights} night{r.nights!==1?"s":""}</span>
+                <strong>{money(r.total)} <span>total</span></strong>
+                <Link className="ahAction" to={"/booking?"+query+"&room_id="+r.id}>Reserve room →</Link>
+            </article>)}
+            </div>
+        </section>
+
+    </div>;
+}

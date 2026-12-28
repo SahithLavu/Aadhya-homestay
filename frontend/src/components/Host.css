@@ -1,0 +1,104 @@
+.ah.aboutStay,.ah.hostProfile{
+ background:linear-gradient(transparent 380px,#fff9f5 560px),radial-gradient(ellipse 60% 520px at 100% 0,#ffd7e3,transparent),
+ linear-gradient(157deg,#fff9f5,#ffe3c8 65%,#ffc5a2) top/100% 560px no-repeat,#fff9f5;
+}
+.ah .hostLayout,.ah .amenities{width:min(1160px,90%);margin:auto}
+.ah .hostLayout{display:grid;grid-template-columns:1.33fr 1fr;gap:6%;padding:52px 0;align-items:center}
+.ah .hostLayout h1{margin:12px 0 15px;font-size:clamp(44px,5.4vw,78px);line-height:1.03;letter-spacing:-.05em}
+.ah .hostLayout h1 em{color:#af411e}
+.ah .hostLayout p,.ah .amenities p{color:#664436;line-height:1.65;max-width:62ch}
+.ah .aboutFacts{display:flex;gap:12px;align-items:center;color:#673527;font-size:15px;font-weight:600;margin:18px 0}
+.ah .aboutFacts span{color:#ca6029}
+.ah .hostLayout.aboutWelcome{grid-template-columns:1fr 1.12fr}
+.ah .aboutWelcome img{height:clamp(265px,25vw,350px);width:100%;object-fit:cover;object-position:center 57%;border-radius:21px;display:block}
+.ah .hostCard{background:linear-gradient(145deg,#ffffffed,#fff7f2e6 70%,#ffeef1db);border:1px solid white;border-radius:32px;padding:clamp(25px,3.2vw,48px);box-shadow:0 16px 44px #94462e1a;min-width:0}
+.ah .hostIdentity{display:flex;align-items:center;gap:20px;margin:22px 0 28px}
+.ah .hostIdentity h2{font-size:clamp(32px,3.1vw,44px);margin:0 0 5px}
+.ah .hostFace{position:relative;flex:none;width:clamp(74px,7.1vw,100px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffd166,#ffb89a,#ffc3dc);color:#743418;font:italic 32px Georgia,serif;box-shadow:0 0 0 4px white,0 5px 18px #7d37172b}
+.ah .hostFace img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.ah a.hostBadge{display:inline-flex;gap:6px;align-items:center;font-size:14px;font-weight:600;color:#963a31;text-decoration:none}
+.ah .hostNumbers{display:grid;grid-template-columns:1fr 1.2fr 1.2fr;margin:0 0 24px;padding:18px 0; border-block:1px solid #edd7ce}
+.ah .hostNumbers div{display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-end;gap:6px}
+.ah .hostNumbers div+div{border-left:1px solid #edd7ce}
+.ah .hostNumbers dt{color:#6f493d;font:500 13px system-ui;text-align:center}
+.ah .hostNumbers dd{font:normal 30px/1 Georgia,serif;margin:0}
+.ah .hostNumbers dd span{font-size:18px;color:#865042}
+.ah .hostMore{display:inline-block;margin:15px 20px 0 0;padding:12px 18px;text-decoration:none;color:#903714;font:600 15px system-ui}
+.ah .amenities{padding:48px 0 10px}
+.ah .amenities p{max-width:76ch}
+.ah .amenities ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;gap:0 24px;margin:24px 0}
+.ah .amenities li{display:flex;gap:13px;align-items:center;padding:19px 0;font-size:16px;font-weight:500;border-bottom:1px solid #f4dfd4}
+.ah .amenities svg{color:#b74522;flex:none}
+.ah .amenities details{border-radius:18px;padding:18px 22px;background:linear-gradient(115deg,#ffe8d1,#ffe8ec)}
+.ah .amenities summary{cursor:pointer;color:#673527;font-weight:600}
+.ah .aboutSocial{width:min(1160px,90%);margin-inline:auto}
+.ah.aboutStay .stayStory{display:flex;align-items:center;justify-content:space-between;gap:15px}
+@media(max-width:1000px){
+ .ah .hostLayout{grid-template-columns:1.1fr 1fr;gap:4%}
+ .ah .hostIdentity{gap:14px}
+ .ah .amenities ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:800px){
+ .ah .hostLayout{display:flex;flex-direction:column;gap:26px;padding:28px 0 0;align-items:stretch}
+ .ah .hostCard{border-radius:24px;padding:22px}
+ .ah .hostIdentity{margin:16px 0 21px}
+ .ah .hostNumbers{margin-bottom:18px;padding:14px 0}
+ .ah .hostNumbers dd{font-size:26px}
+ .ah .hostNumbers dt{font-size:12px}
+ .ah .hostLayout p,.ah .amenities p{font-size:15px}
+ .ah .aboutWelcome img{height:clamp(130px,40vw,250px)}
+ .ah .aboutFacts{font-size:14px;gap:8px}
+ .ah .amenities{padding:34px 0 0}
+ .ah .amenities ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}
+ .ah .amenities li{font-size:14px;gap:9px;padding-block:14px}
+ .ah .amenities h2{font-size:32px}
+ .ah .amenities details{font-size:15px;padding:16px}
+ .ah.aboutStay .stayStory{display:block;text-align:center;padding:10px 0}
+ .ah .hostMore{display:block;text-align:center;margin:8px 0 0}
+}
+@media(max-width:390px){
+ .ah .aboutFacts{font-size:12px;gap:6px}
+ .ah .hostCard{padding:18px}
+ .ah .hostIdentity h2{font-size:29px}
+ .ah a.hostBadge,.ah .amenities li{font-size:13px}
+ .ah a.ahAction.hostContact{font-size:14px;padding-inline:8px}
+ .ah .hostNumbers dt{font-size:11px}
+}
+
+.ah .hostContacts{display:grid;gap:10px;font-style:normal}
+.ah .contactLine{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;border:1px solid #f4d6ce;min-width:0;background:linear-gradient(110deg,#fff1dd,#ffebef);color:#6c4035;font-size:15px;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.ah a.contactLine:hover{border-color:#d78e72;box-shadow:0 4px 12px #ab452314}
+.ah .contactLabel{display:block;font-size:12px;font-weight:500;color:#864338}
+.ah .contactIcon{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:50%;background:var(--sunset-action);color:#592716}
+.ah .hostContacts div.contactLine{font-weight:400;background:#fff8f4}
+.ah .stayQuestions{width:min(1160px,90%);margin:0 auto 24px}
+.ah .stayQuestions h2{margin:0 0 24px;font-size:clamp(31px,3.2vw,44px)}
+.ah .questionGrid{display:grid;grid-template-columns:1fr 1.33fr;gap:22px}
+.ah .questionGrid article{padding:clamp(22px,2.6vw,35px);border:1px solid #f3d7cc;border-radius:24px;background:linear-gradient(130deg,#fff0df,#ffedf0)}
+.ah .questionGrid article+article{background:#fffdfb}
+.ah .questionGrid h3{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:clamp(24px,2.1vw,30px)}
+.ah .questionGrid h3 svg{width:25px;height:25px;flex:none;color:#b74522}
+.ah .questionGrid p{max-width:65ch;color:#5b3b33;line-height:1.6;margin:12px 0}
+.ah .questionGrid a{font-size:15px;font-weight:650;text-decoration:none;color:#9d3919;display:inline-block;padding:8px 0}
+.ah .stayTimes{display:grid;grid-template-columns:1fr 1fr;margin:24px 0 0;padding-top:18px;border-top:1px solid #efcebd;gap:10px}
+.ah .stayTimes dt{color:#744635;font-size:14px}
+.ah .stayTimes dd{margin:3px 0 0;font-size:clamp(16px,1.5vw,20px);font-weight:600}
+@media(max-width:800px){
+ .ah .stayQuestions{margin-top:36px}
+ .ah .questionGrid{grid-template-columns:1fr;gap:14px}
+ .ah .questionGrid p{font-size:15px}
+ .ah .stayQuestions h2{margin-bottom:18px}
+ .ah .hostProfile .hostLayout{gap:12px}
+}
+@media(max-width:375px){
+ .ah .stayTimes{grid-template-columns:1fr}
+ .ah .stayTimes>div{display:flex;align-items:baseline;justify-content:space-between}
+ .ah .contactLine{padding:10px;gap:9px;font-size:14px}
+}
+@media(max-width:800px){
+ .ah.hostProfile .profileWelcome{display:contents}
+ .ah.hostProfile .profileWelcome h1,.ah.hostProfile .profileWelcome p{margin:0}
+ .ah.hostProfile .profileWelcome a{order:2}
+ .ah.hostProfile .hostCard{margin:6px 0}
+ .ah.hostProfile .hostMore{margin:0}
+}

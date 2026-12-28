@@ -1,8 +1,9 @@
+import {useLocation} from "react-router-dom";
 
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
+const API = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 // Handle API responses
 async function getResponseData(response) {
@@ -27,6 +28,7 @@ async function getResponseData(response) {
 
 function Signup() {
     const navigate = useNavigate();
+    const location = useLocation();
 
     const [step, setStep] = useState("signup");
 
@@ -251,7 +253,7 @@ function Signup() {
                     <div className="auth-heading">
                         <span className="auth-icon">✦</span>
                         <h2>Create Account</h2>
-                        <p>Join Aditya Resort today</p>
+                        <p>Join Aadhya Homestay today</p>
                     </div>
 
                     <form onSubmit={handleSignup}>
@@ -391,7 +393,7 @@ function Signup() {
                         <button
                             type="button"
                             className="link-button"
-                            onClick={() => navigate("/login")}
+                            onClick={() => navigate("/login", {state: location.state})}
                             disabled={loading}
                         >
                             Login
@@ -492,7 +494,7 @@ function Signup() {
                     <h2>Email Verified!</h2>
 
                     <p>
-                        Your Aditya Resort account has been
+                        Your Aadhya Homestay account has been
                         successfully verified.
                     </p>
 

@@ -1,0 +1,16 @@
+name: aadhya-chat
+services:
+  assistant:
+    build: ./ai-engine/assistant
+    ports:
+      - "127.0.0.1:8001:8001"
+    volumes:
+      - aadhya-models:/root/.cache/huggingface
+      - ./ai-engine/aadhya_v3.py:/app/aadhya_v3.py:ro
+      - ./ai-engine/aadhya_lab.py:/app/aadhya_lab.py:ro
+    environment:
+      HF_HUB_OFFLINE: "1"
+      OMP_NUM_THREADS: "2"
+volumes:
+  aadhya-models:
+    external: true

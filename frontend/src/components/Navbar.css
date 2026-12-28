@@ -1,162 +1,440 @@
-.navbar {
+/* ==========================================
+   AADHYA HOMESTAY - NAVIGATION
+========================================== */
+
+.ah-navbar,
+.ah-navbar * {
+    box-sizing: border-box;
+}
+
+.ah-navbar {
     width: 100%;
-    background: #ffffff;
-    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
     position: sticky;
     top: 0;
     z-index: 1000;
+
+    background: rgba(255, 253, 248, 0.98);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid #e9e4d8;
+
+    box-shadow: 0 3px 20px rgba(25, 58, 47, 0.05);
+
+    font-family: Arial, Helvetica, sans-serif;
 }
 
-.navbar-container {
-    max-width: 1250px;
-    min-height: 82px;
-    margin: auto;
-    padding: 0 25px;
+/* ==========================================
+   NAVBAR CONTAINER
+========================================== */
+
+.ah-navbar-container {
+    width: 92%;
+    max-width: 1440px;
+    min-height: 84px;
+
+    margin: 0 auto;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
+    gap: 25px;
 }
 
-.navbar-logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: #174b38;
-    text-decoration: none;
-    font-size: 23px;
-    font-weight: 800;
-    letter-spacing: 2px;
-}
+/* ==========================================
+   BRAND LOGO
+========================================== */
 
-.logo-icon {
-    font-size: 34px;
-    color: #c49a50;
-}
-
-.navbar-logo small {
-    display: block;
-    font-size: 9px;
-    letter-spacing: 3px;
-    color: #a17b39;
-    margin-top: 3px;
-}
-
-.navbar-menu {
-    display: flex;
-    align-items: center;
-    gap: 27px;
-}
-
-.nav-link {
-    color: #333333;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-    transition: 0.3s;
-}
-
-.nav-link:hover,
-.nav-link.active {
-    color: #b58a43;
-}
-
-.nav-link.active {
-    border-bottom: 2px solid #b58a43;
-    padding-bottom: 6px;
-}
-
-.navbar-auth {
+.ah-logo {
     display: flex;
     align-items: center;
     gap: 12px;
-}
 
-.navbar-user {
-    font-size: 13px;
-    color: #174b38;
-    font-weight: 600;
-}
-
-.login-nav-button,
-.signup-nav-button,
-.logout-button {
     text-decoration: none;
-    padding: 11px 20px;
+    flex-shrink: 0;
+}
+
+.ah-logo-icon {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #173f35;
+    color: #e2c28a;
+
+    border: 1px solid #b99b62;
+    border-radius: 50%;
+
+    transition: all 0.3s ease;
+}
+
+.ah-logo:hover .ah-logo-icon {
+    background: #285a49;
+    transform: translateY(-2px);
+}
+
+.ah-logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.ah-logo-text strong {
+    color: #173f35;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 32px;
+    font-weight: 600;
+
+    letter-spacing: -1px;
+}
+
+.ah-logo-text span {
+    color: #98743c;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 4px;
+    margin-top: 7px;
+}
+
+/* ==========================================
+   NAVIGATION LINKS
+========================================== */
+
+.ah-nav-menu {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 32px;
+}
+
+.ah-nav-link {
+    position: relative;
+
+    color: #34483e;
+    text-decoration: none;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    padding: 10px 0;
+
+    transition: color 0.3s ease;
+}
+
+.ah-nav-link::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: 2px;
+
+    width: 0;
+    height: 2px;
+
+    background: #b18a4b;
     border-radius: 5px;
+
+    transition: width 0.3s ease;
+}
+
+.ah-nav-link:hover {
+    color: #98743c;
+}
+
+.ah-nav-link:hover::after,
+.ah-nav-link.active::after {
+    width: 100%;
+}
+
+.ah-nav-link.active {
+    color: #173f35;
+    font-weight: 600;
+}
+
+/* ==========================================
+   CHECK AVAILABILITY BUTTON
+========================================== */
+
+.ah-book-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    background: #173f35;
+    color: #ffffff;
+
+    padding: 15px 24px;
+
+    border: 1px solid #173f35;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.ah-book-button:hover {
+    background: #285a49;
+    color: #ffffff;
+
+    border-color: #285a49;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 20px rgba(23, 63, 53, 0.2);
+}
+
+/* ==========================================
+   USER PROFILE
+========================================== */
+
+.ah-user-section {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.ah-user-profile {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.ah-avatar {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #e8eee8;
+    color: #173f35;
+
+    border: 1px solid #cbdacf;
+    border-radius: 50%;
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.ah-user-name {
+    color: #173f35;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ==========================================
+   LOGOUT BUTTON
+========================================== */
+
+.ah-logout-button {
+    background: transparent;
+    color: #a33b35;
+
+    padding: 10px 16px;
+
+    border: 1px solid #e8c2be;
+    border-radius: 7px;
+
     font-size: 13px;
     font-weight: 600;
+
     cursor: pointer;
-    transition: 0.3s;
+
+    transition: all 0.3s ease;
 }
 
-.login-nav-button {
-    color: #174b38;
-    border: 1px solid #174b38;
+.ah-logout-button:hover {
+    background: #a33b35;
+    color: #ffffff;
+
+    border-color: #a33b35;
 }
 
-.login-nav-button:hover {
-    background: #174b38;
-    color: white;
+.ah-logout-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
-.signup-nav-button,
-.logout-button {
-    background: #174b38;
-    color: white;
-    border: 1px solid #174b38;
-}
+/* ==========================================
+   MOBILE MENU BUTTON
+========================================== */
 
-.signup-nav-button:hover,
-.logout-button:hover {
-    background: #c49a50;
-    border-color: #c49a50;
-}
-
-.menu-toggle {
+.ah-menu-toggle {
     display: none;
-    font-size: 27px;
-    background: none;
+
+    background: transparent;
+    color: #173f35;
+
     border: none;
-    color: #174b38;
+
+    font-size: 28px;
+
+    padding: 8px;
+
     cursor: pointer;
 }
 
-@media (max-width: 900px) {
-    .menu-toggle {
+/* ==========================================
+   KEYBOARD ACCESSIBILITY
+========================================== */
+
+.ah-navbar a:focus-visible,
+.ah-navbar button:focus-visible {
+    outline: 3px solid #b18a4b;
+    outline-offset: 5px;
+}
+
+/* ==========================================
+   LAPTOP AND TABLET
+========================================== */
+
+@media (max-width: 1250px) {
+
+    .ah-nav-menu {
+        gap: 18px;
+    }
+
+    .ah-book-button {
+        padding: 13px 17px;
+    }
+
+    .ah-nav-link {
+        font-size: 14px;
+    }
+
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE NAVIGATION
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .ah-navbar-container {
+        min-height: 74px;
+    }
+
+    .ah-menu-toggle {
         display: block;
     }
 
-    .navbar-menu {
-        display: none;
+    .ah-nav-menu {
         position: absolute;
-        top: 82px;
+
+        top: 100%;
         left: 0;
+
         width: 100%;
-        background: white;
-        padding: 25px;
+
+        display: none;
         flex-direction: column;
         align-items: stretch;
-        gap: 20px;
-        box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
+
+        gap: 8px;
+
+        padding: 24px 5% 30px;
+
+        max-height: calc(100vh - 74px);
+        overflow-y: auto;
+
+        background: #fffdf8;
+
+        border-top: 1px solid #e9e4d8;
+
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
     }
 
-    .navbar-menu.show {
+    .ah-nav-menu.open {
         display: flex;
     }
 
-    .navbar-auth {
-        flex-direction: column;
-        align-items: stretch;
+    .ah-nav-link {
+        padding: 15px 0;
+        font-size: 16px;
     }
 
-    .navbar-user {
-        text-align: center;
+    .ah-nav-link::after {
+        display: none;
     }
 
-    .login-nav-button,
-    .signup-nav-button,
-    .logout-button {
-        display: block;
-        text-align: center;
+    .ah-nav-link.active {
+        color: #98743c;
     }
+
+    .ah-book-button {
+        width: 100%;
+        margin-top: 10px;
+        padding: 16px;
+    }
+
+    .ah-user-section {
+        justify-content: space-between;
+
+        padding-top: 18px;
+        margin-top: 12px;
+
+        border-top: 1px solid #e9e4d8;
+    }
+
+}
+
+/* ==========================================
+   SMALL MOBILE DEVICES
+========================================== */
+
+@media (max-width: 480px) {
+
+    .ah-navbar-container {
+        width: 90%;
+        min-height: 68px;
+    }
+
+    .ah-logo-icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    .ah-logo-icon svg {
+        width: 29px;
+        height: 29px;
+    }
+
+    .ah-logo-text strong {
+        font-size: 27px;
+    }
+
+    .ah-logo-text span {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .ah-menu-toggle {
+        font-size: 25px;
+    }
+
 }

@@ -145,7 +145,7 @@ function Login() {
             <div className="auth-heading">
                 <span className="auth-icon">✦</span>
                 <h2>Welcome Back!</h2>
-                <p>Login to your Aditya Resort account.</p>
+                <p>Login to your Aadhya Homestay account.</p>
             </div>
 
             <form onSubmit={handleLogin}>

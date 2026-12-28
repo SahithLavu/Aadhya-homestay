@@ -1,0 +1,28 @@
+.askAadhya,.stayChat button{font:600 14px system-ui;color:#412319;border:none;cursor:pointer}
+.askAadhya{position:fixed;bottom:24px;right:24px;z-index:45;border:1px solid #fffc;display:flex;align-items:center;gap:9px;padding:14px 20px;border-radius:36px;background:linear-gradient(110deg,#ffd166,#ff995c,#ffb6bd);box-shadow:0 7px 25px #71381c33}
+.stayChat{position:fixed;inset:auto 22px 22px auto;margin:0;padding:0;width:min(405px,95vw);height:min(662px,92dvh);max-height:96dvh;border:1px solid white;border-radius:27px;color:#402822;background:#fff9f5;box-shadow:0 20px 80px #421d1638;font:15px/1.48 system-ui,sans-serif;overflow:hidden}
+.stayChat::backdrop{background:#36190c22}
+.stayChat *{box-sizing:border-box}
+.scPanel{height:100%;display:flex;flex-direction:column;background:linear-gradient(135deg,#fff7eb,#ffeff1 62%,#fffaf6)}
+.scHead,.stayChat form{display:flex;align-items:center;gap:9px;padding:15px 17px;background:linear-gradient(105deg,#ffda88,#ffb47b,#ffc5d3)}
+.scHead svg{color:#8d361b}.scHead b{font: bold 22px Georgia;letter-spacing:-.8px}.scHead small{display:block;font-size:12px}.scHead div{flex:1}
+.scHead button,.stayChat form button{background:#fffcf5a8;border-radius:50%;width:36px;height:36px;font:24px Arial;padding:0}
+.scLog{padding:17px;flex:1;overflow:auto;overscroll-behavior:contain}
+.scPhoto{height:142px;border-radius:19px;background-size:cover;background-position:center 62%;display:flex;align-items:end;color:white;font:26px Georgia;padding:14px;letter-spacing:-.8px}
+.scBubble{background:white;border-radius:17px 17px 17px 4px;padding:13px 15px;margin-top:13px;max-width:94%;width:fit-content;box-shadow:0 4px 16px #8e47240a;white-space:pre-line;overflow-wrap:anywhere}
+.scMine{margin-left:auto;background:#ffd5b4;border-radius:17px 17px 4px 17px}
+.scBubble a,.scBubble button{display:block;color:#9b3816;font-weight:650;margin-top:10px;text-decoration:none;background:none;padding:0}
+.scIdeas{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+.scIdeas button{padding:10px 13px;border:1px solid #eab9a0;background:#fffcf9;border-radius:30px;color:#78341c;font-size:13px;white-space:nowrap}
+.scIdeas button:hover{background:#ffdfbd}
+.scRail{flex-wrap:nowrap;overflow:auto;padding:8px 15px;margin:0;scrollbar-width:thin;flex-shrink:0}
+.stayChat form{margin:10px 15px 0;border-radius:30px;padding:6px 6px 6px 17px;background:white;border:1px solid #ebcbbb}
+.stayChat form input{width:0;min-width:0;flex:1;font:16px system-ui;border:0;background:none;color:#42251c}
+.stayChat form button{background:linear-gradient(110deg,#ffd166,#ff965e);width:41px;height:41px}
+.scNote{text-align:center;font-size:11px;color:#79554a;padding:9px 0 14px}
+@media(max-width:800px){.askAadhya{bottom:calc(104px + env(safe-area-inset-bottom));right:14px;padding:11px 15px}.stayChat{inset:auto 0 0;width:100%;max-width:100%;height:min(710px,94dvh);border-radius:26px 26px 0 0;padding-bottom:env(safe-area-inset-bottom)}.scPhoto{height:120px}.scHead{padding:12px}.scLog{padding:14px}}
+.stayChat form.scDates{margin:12px 0;padding:14px;background:#fff;border-radius:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.scDates label{font-size:13px;font-weight:600;min-width:0}
+.stayChat .scDates input{display:block;margin-top:4px;min-height:41px;width:100%;padding:5px 3px;border:1px solid #efc8ae;border-radius:9px;background:#fffaf6}
+.stayChat form.scDates button{width:100%;font:bold 14px system-ui;border-radius:14px;align-self:end}
+.scLog .scReply{font-size:13px;color:#88432d}

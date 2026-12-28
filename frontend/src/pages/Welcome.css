@@ -1,0 +1,45 @@
+.ah.trip {
+    background:radial-gradient(ellipse at top left,#ffe0e9,transparent 55%),linear-gradient(135deg,#fff9f5,#ffe4ca);
+}
+.trip .ahBody {max-width:1000px}
+.trip .tripCard {
+    display:grid;
+    grid-template-columns:42% 1fr;
+    overflow:hidden;
+    border:1px solid white;
+    border-radius:30px;
+    background:#ffffffdb;
+    box-shadow:0 20px 55px #833e241a;
+    margin:26px 0;
+}
+.tripCard > img {width:100%;height:100%;object-fit:cover;min-height:0}
+.trip .tripInfo {padding:clamp(20px,4vw,44px)}
+.trip .tripInfo h2 {font-size:clamp(32px,4vw,46px)}
+.trip .tripDates {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    margin:18px 0;
+    background:linear-gradient(105deg,#fff0da,#ffe8ed);
+    border-radius:18px;
+    padding:16px 0;
+    font-size:14px;
+}
+.tripDates div {padding:0 12px}
+.tripDates div + div {border-left:1px solid #cf957a77}
+.trip .tripDates small {letter-spacing:.09em}
+.trip .tripDates b {display:block;color:#43271f;margin:4px 0}
+.tripPrice {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ah.trip button,.ah.trip a.ahAction {background:linear-gradient(110deg,#ffd166,#ff995a,#ffadaf);color:#422116;border-radius:30px}
+.tripHost {display:inline-block;padding:12px 16px}
+.tripTick {display:inline-grid;place-items:center;background:#ffd166;color:#552b15;border-radius:50%;width:32px;height:32px;font-size:18px}
+@media(prefers-reduced-motion:no-preference){
+    .tripTick {animation:arrive .45s ease-out}
+    @keyframes arrive {from{transform:scale(.4)}70%{transform:scale(1.15)}}
+}
+@media(max-width:740px){
+    .trip .tripCard {grid-template-columns:1fr}
+    .tripCard > img {height:clamp(135px,42vw,230px)}
+    .trip .ahBody {padding-top:28px}
+    .trip .tripInfo {padding:18px}
+    .trip .tripDates div {padding:0 8px}
+}

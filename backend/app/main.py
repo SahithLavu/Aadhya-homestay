@@ -1,4 +1,4 @@
-
+from app.routers import password_reset
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
@@ -16,23 +16,46 @@ from app.models import (
     LoginSession
 )
 
-from app.routers import auth, email_auth, rooms, bookings
+from app.routers import (
+    auth,
+    email_auth,
+    rooms,
+    bookings,
+    aadhya
+)
 
+
+# ==========================================
+# APPLICATION STARTUP AND SHUTDOWN
+# ==========================================
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
 
     Base.metadata.create_all(bind=engine)
 
-    print("Aditya Resort database tables ready!")
+    print("Aadhya Homestay database tables ready!")
+    print("Aadhya Homestay backend started successfully!")
 
     yield
 
+    engine.dispose()
+
+    print("Aadhya Homestay backend stopped.")
+
+
+# ==========================================
+# FASTAPI APPLICATION
+# ==========================================
 
 app = FastAPI(
-    title="Aditya Resort API",
-    description="Resort and Hostel Booking Platform",
-    version="1.0.0",
+    title="Aadhya Homestay API",
+    description=(
+        "Aadhya Homestay - Hampi, Karnataka. "
+        "Room availability, reservations, authentication, "
+        "payments and guest management."
+    ),
+    version="2.0.0",
     lifespan=lifespan
 )
 
@@ -46,7 +69,7 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
-        "https://aditya-resort.vercel.app"
+        "https://aadhya-homestay.vercel.app"
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -58,29 +81,56 @@ app.add_middleware(
 # REGISTER ROUTERS
 # ==========================================
 
+# User authentication
 app.include_router(auth.router)
+app.include_router(password_reset.router)
+
+# Email OTP verification
 app.include_router(email_auth.router)
+
+# Room management
 app.include_router(rooms.router)
+
+# Bookings and payments
 app.include_router(bookings.router)
+
+# Aadhya Homestay availability
+app.include_router(aadhya.router)
 
 
 # ==========================================
 # HOME
 # ==========================================
 
-@app.get("/")
+@app.get("/", tags=["Home"])
 def home():
 
     return {
-        "message": "Welcome to Aditya Resort API!"
+        "status": "success",
+        "message": "Welcome to Aadhya Homestay!",
+        "location": "Hampi, Karnataka",
+        "version": "2.0.0"
     }
 
 
 # ==========================================
-# TEST DATABASE
+# HEALTH CHECK
 # ==========================================
 
-@app.get("/test-db")
+@app.get("/health", tags=["Health"])
+def health_check():
+
+    return {
+        "status": "healthy",
+        "service": "Aadhya Homestay API"
+    }
+
+
+# ==========================================
+# DATABASE CONNECTION TEST
+# ==========================================
+
+@app.get("/test-db", tags=["Health"])
 def test_database():
 
     try:
