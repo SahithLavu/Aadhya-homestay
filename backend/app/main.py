@@ -1,3 +1,4 @@
+from app.routers import password_reset
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
@@ -68,7 +69,7 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
-        "https://aditya-resort.vercel.app"
+        "https://aadhya-homestay.vercel.app"
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -82,7 +83,6 @@ app.add_middleware(
 
 # User authentication
 app.include_router(auth.router)
-from app.routers import password_reset
 app.include_router(password_reset.router)
 
 # Email OTP verification
