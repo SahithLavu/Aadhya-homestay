@@ -11,7 +11,6 @@ import Rooms from "./pages/Rooms";
 import Booking from "./pages/Booking";
 import MyBookings from "./pages/MyBookings";
 import Account from "./components/Account";
-import Signup from "./components/Signup";
 import "./components/AadhyaHomestay.css";
 
 import { request } from "./pages/stay";
