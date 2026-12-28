@@ -20,13 +20,27 @@ function Google({ send }) {
       if (!ref.current) return;
       const api = window.google?.accounts?.id;
       if (!api) return fail(true);
-      api.initialize({ client_id: client, callback: r => callback.current(r.credential) });
+      api.initialize({
+        client_id: client,
+        ux_mode: "popup",
+        use_fedcm_for_button: true,
+        callback: ({ credential }) => {
+          if (credential) callback.current(credential);
+        },
+      });
       api.renderButton(ref.current, { theme: "outline", size: "large", text: "continue_with", shape: "pill" });
     };
     if (window.google?.accounts?.id) { render(); return }
-    if (!script) { script = document.createElement("script"); script.id = "googleIdentity"; script.src = "https://accounts.google.com/gsi/client"; document.head.appendChild(script) }
+    const needsScript = !script;
+    if (needsScript) {
+      script = document.createElement("script");
+      script.id = "googleIdentity";
+      script.src = "https://accounts.google.com/gsi/client";
+      script.async = true;
+    }
     const error = () => fail(true);
     script.addEventListener("load", render); script.addEventListener("error", error);
+    if (needsScript) document.head.appendChild(script);
     return () => { script.removeEventListener("load", render); script.removeEventListener("error", error) };
   }, []);
   if (demo) return <button type="button" className="googleDemo" onClick={() => send("")}><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3q0-1.2-.2-2H12v4h6q-.4 2-2.3 3.1v3h3q3.9-3 3.9-8.1" /><path fill="#34A853" d="M12 23q4 0 6.7-2.6l-3-3Q10 21 5.6 14H2v3q3 6 10 6" /><path fill="#FBBC05" d="M2 17q-2.3-5 0-10h3.6v7z" /><path fill="#EA4335" d="M2 7Q8-3 19.4 3.7l-3 3Q9 3 5.6 10z" /></svg>Continue with Google · Demo</button>;
